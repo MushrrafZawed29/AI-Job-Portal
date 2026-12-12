@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Portal - Find Your Dream Job</title>
+
+    <link rel="stylesheet" href="/jobportal/css/style.css">
+</head>
+
+<body id="home">
+
+    <!-- NAVBAR -->
+    <header class="main-header">
+        <div class="navbar">
+
+            <a href="/jobportal/index.html" class="logo">AI Job Portal</a>
+
+            <nav class="nav-links">
+                <a href="/jobportal/index.html">Home</a>
+                <a href="/jobportal/browse-jobs">Find Jobs</a>
+                <a href="/jobportal/index.html#about">About</a>
+                <a href="/jobportal/index.html#contact">Contact</a>
+            </nav>
+
+            <div class="nav-buttons">
+                <a href="/jobportal/login.html" class="login-link">Login</a>
+                <a href="/jobportal/register.html" class="register-btn">Register</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="section-label">YOUR CAREER STARTS HERE</span>
+
+            <h1>Find Your Dream Job With AI</h1>
+
+            <p>
+                Discover opportunities that match your skills,
+                experience and career goals.
+            </p>
+
+            <form action="/jobportal/search-jobs" method="get" class="hero-search">
+
+                <input
+                    type="text"
+                    name="keyword"
+                    placeholder="Job title, skill or keyword"
+                    aria-label="Job title, skill or keyword">
+
+                <input
+                    type="text"
+                    placeholder="Location"
+                    aria-label="Location">
+
+                <button type="submit">Search Jobs</button>
+
+            </form>
+
+            <div class="hero-highlights">
+                Smart Job Search | Skill-Based Recommendations | Career Growth
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED JOBS -->
+    <section class="featured-jobs section" id="featured-jobs">
+
+        <div class="section-heading">
+            <h2>Featured Jobs</h2>
+            <p>Explore popular career opportunities.</p>
+        </div>
+
+        <div class="job-container">
+
+            <div class="job-card">
+                <span class="job-tag">Technology</span>
+                <h3>Java Developer</h3>
+                <p class="company-name">ABC Technologies</p>
+                <p>📍 Bengaluru</p>
+                <a href="/jobportal/browse-jobs" class="job-link">Explore Jobs</a>
+            </div>
+
+            <div class="job-card">
+                <span class="job-tag">Development</span>
+                <h3>Web Developer</h3>
+                <p class="company-name">XYZ Solutions</p>
+                <p>📍 Remote</p>
+                <a href="/jobportal/browse-jobs" class="job-link">Explore Jobs</a>
+            </div>
+
+            <div class="job-card">
+                <span class="job-tag">Engineering</span>
+                <h3>Software Engineer</h3>
+                <p class="company-name">Tech Company</p>
+                <p>📍 Hyderabad</p>
+                <a href="/jobportal/browse-jobs" class="job-link">Explore Jobs</a>
+            </div>
+
+        </div>
+
+        <div class="section-action">
+            <a href="/jobportal/browse-jobs" class="primary-btn">View All Jobs</a>
+        </div>
+
+    </section>
+
+
+    <!-- JOB CATEGORIES -->
+    <section class="categories section" id="categories">
+
+        <div class="section-heading">
+            <h2>Explore Job Categories</h2>
+            <p>Discover opportunities across different industries.</p>
+        </div>
+
+        <div class="category-container">
+
+            <a href="/jobportal/search-jobs?keyword=Software" class="category-card">
+                <span>💻</span>
+                <h3>Software Development</h3>
+            </a>
+
+            <a href="/jobportal/search-jobs?keyword=Data" class="category-card">
+                <span>📊</span>
+                <h3>Data Science</h3>
+            </a>
+
+            <a href="/jobportal/search-jobs?keyword=Web" class="category-card">
+                <span>🌐</span>
+                <h3>Web Development</h3>
+            </a>
+
+            <a href="/jobportal/search-jobs?keyword=Marketing" class="category-card">
+                <span>📈</span>
+                <h3>Digital Marketing</h3>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section section" id="about">
+
+        <div class="about-content">
+
+            <div class="about-text">
+                <span class="section-label">ABOUT OUR PLATFORM</span>
+
+                <h2>Building Better Careers With Smarter Job Searching</h2>
+
+                <p>
+                    AI Job Portal connects candidates with recruiters
+                    through a simple and user-friendly platform.
+                    Candidates can explore jobs, manage their profiles
+                    and receive skill-based job recommendations.
+                </p>
+
+                <p>
+                    Recruiters can publish job openings, manage
+                    applications and track recruitment progress.
+                </p>
+
+                <a href="/jobportal/register.html" class="primary-btn">
+                    Join Our Platform
+                </a>
+            </div>
+
+            <div class="about-highlight">
+                <div class="highlight-icon">🚀</div>
+                <h3>Smarter Career Opportunities</h3>
+                <p>
+                    Find relevant opportunities and take the next
+                    step in your professional journey.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works section" id="how-it-works">
+
+        <div class="section-heading">
+            <h2>How It Works</h2>
+            <p>Start your career journey in three simple steps.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>Create Account</h3>
+                <p>Register as a candidate or recruiter to get started.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>Explore Opportunities</h3>
+                <p>Search for jobs and discover opportunities matching your skills.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Apply for Jobs</h3>
+                <p>Apply for suitable positions and track your applications.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESUME ANALYZER -->
+    <section class="resume-analyzer section" id="resume-analyzer">
+
+        <div class="resume-content">
+
+            <span class="section-label">CAREER DEVELOPMENT</span>
+
+            <h2>AI Resume Analyzer</h2>
+
+            <p>
+                Get ready for your next opportunity.
+                Explore resume analysis as part of your career journey.
+            </p>
+
+            <div class="resume-features">
+                <span>✓ Resume Review</span>
+                <span>✓ Skills Assessment</span>
+                <span>✓ Career Improvement</span>
+            </div>
+
+            <a href="/jobportal/register.html" class="primary-btn">
+                Get Started
+            </a>
+
+            <p class="feature-note">
+                Resume analysis functionality is coming soon.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section section" id="contact">
+
+        <div class="section-heading">
+            <h2>Get In Touch</h2>
+            <p>Have questions about our platform? We are here to help.</p>
+        </div>
+
+        <div class="contact-content">
+
+            <div class="contact-card">
+                <span>📧</span>
+                <h3>Email</h3>
+                <p>Contact us for platform-related queries.</p>
+            </div>
+
+            <div class="contact-card">
+                <span>🤝</span>
+                <h3>For Candidates</h3>
+                <p>Explore jobs and manage your applications.</p>
+            </div>
+
+            <div class="contact-card">
+                <span>🏢</span>
+                <h3>For Recruiters</h3>
+                <p>Post jobs and connect with candidates.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
+
+        <h2>Ready to Find Your Next Opportunity?</h2>
+
+        <p>Create your account and take the next step in your career.</p>
+
+        <a href="/jobportal/register.html" class="cta-button">
+            Create Free Account
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h2>AI Job Portal</h2>
+                <p>
+                    Connecting talent with opportunities
+                    through smarter job searching.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="/jobportal/index.html">Home</a>
+                <a href="/jobportal/browse-jobs">Find Jobs</a>
+                <a href="/jobportal/index.html#about">About</a>
+                <a href="/jobportal/index.html#contact">Contact</a>
+                <a href="/jobportal/login.html">Login</a>
+                <a href="/jobportal/register.html">Register</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI Job Portal. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
