@@ -32,7 +32,6 @@ public class UserDAO {
             return ps.executeUpdate() == 1;
 
         } catch (SQLException e) {
-
             throw new RuntimeException(
                 "Database registration failed: " + e.getMessage(), e
             );
@@ -76,7 +75,6 @@ public class UserDAO {
             }
 
         } catch (SQLException e) {
-
             throw new RuntimeException(
                 "Database login failed: " + e.getMessage(), e
             );
@@ -101,7 +99,6 @@ public class UserDAO {
             return ps.executeUpdate() == 1;
 
         } catch (SQLException e) {
-
             throw new RuntimeException(
                 "Unable to update candidate skills: " + e.getMessage(), e
             );
@@ -137,7 +134,6 @@ public class UserDAO {
             }
 
         } catch (SQLException e) {
-
             throw new RuntimeException(
                 "Unable to fetch user profile: " + e.getMessage(), e
             );
@@ -148,7 +144,8 @@ public class UserDAO {
 
     // UPDATE CANDIDATE PROFILE
 
-    public boolean updateCandidateProfile(int userId, String fullName, String skills) {
+    public boolean updateCandidateProfile(
+            int userId, String fullName, String skills) {
 
         String sql = "UPDATE users SET full_name = ?, skills = ? "
                    + "WHERE user_id = ? AND role = 'CANDIDATE'";
@@ -163,11 +160,61 @@ public class UserDAO {
             return ps.executeUpdate() == 1;
 
         } catch (SQLException e) {
-
             throw new RuntimeException(
                 "Unable to update candidate profile: " + e.getMessage(), e
             );
         }
+    }
+
+    // UPDATE CANDIDATE RESUME
+
+    public boolean updateCandidateResume(
+            int userId, String resumeFile) {
+
+        String sql = "UPDATE users SET resume_file = ? "
+                   + "WHERE user_id = ? AND role = 'CANDIDATE'";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, resumeFile);
+            ps.setInt(2, userId);
+
+            return ps.executeUpdate() == 1;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(
+                "Unable to update candidate resume: " + e.getMessage(), e
+            );
+        }
+    }
+
+    // GET CANDIDATE RESUME FILE
+
+    public String getCandidateResumeFile(int userId) {
+
+        String sql = "SELECT resume_file FROM users "
+                   + "WHERE user_id = ? AND role = 'CANDIDATE'";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, userId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getString("resume_file");
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(
+                "Unable to fetch candidate resume: " + e.getMessage(), e
+            );
+        }
+
+        return null;
     }
 
     // CHANGE PASSWORD
@@ -177,15 +224,16 @@ public class UserDAO {
             String currentPassword,
             String newHashedPassword) {
 
-        String selectSql = "SELECT password FROM users WHERE user_id = ?";
+        String selectSql =
+                "SELECT password FROM users WHERE user_id = ?";
 
-        String updateSql = "UPDATE users SET password = ? WHERE user_id = ?";
+        String updateSql =
+                "UPDATE users SET password = ? WHERE user_id = ?";
 
         try (Connection con = DBConnection.getConnection()) {
 
-            // GET CURRENT PASSWORD
-
-            try (PreparedStatement ps = con.prepareStatement(selectSql)) {
+            try (PreparedStatement ps =
+                    con.prepareStatement(selectSql)) {
 
                 ps.setInt(1, userId);
 
@@ -197,8 +245,6 @@ public class UserDAO {
 
                     String storedPassword = rs.getString("password");
 
-                    // VERIFY CURRENT PASSWORD
-
                     boolean valid = PasswordUtil.verifyPassword(
                         currentPassword, storedPassword
                     );
@@ -209,9 +255,8 @@ public class UserDAO {
                 }
             }
 
-            // UPDATE NEW PASSWORD
-
-            try (PreparedStatement ps = con.prepareStatement(updateSql)) {
+            try (PreparedStatement ps =
+                    con.prepareStatement(updateSql)) {
 
                 ps.setString(1, newHashedPassword);
                 ps.setInt(2, userId);
@@ -220,7 +265,6 @@ public class UserDAO {
             }
 
         } catch (SQLException e) {
-
             throw new RuntimeException(
                 "Unable to change password: " + e.getMessage(), e
             );
